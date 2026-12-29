@@ -153,17 +153,36 @@ window_rules:
     match:
       - window_process: { equals: 'yasb' }
 
-  # tupa-launcher 面板：自动浮动 + 居中 + 固定尺寸，不参与平铺
-  # 位置和大小交给 GlazeWM 管（而不是面板自己 SetWindowPos），这样
-  # 它和你其他浮动窗口的布局规则保持一致。
-  # 注意命令顺序：size 会改变窗口尺寸，所以必须在 size 之后再 position --centered，
-  # 否则居中是按“改尺寸前”的大小算的，会偏。
-  #
-  # 1) 自绘窗口（`tupa-launcher.exe --gui`）：进程名 + winit 窗口类名
-  - commands: ['set-floating', 'size --width 62% --height 55%', 'position --centered']
+  # Windows 截图工具（Win+Shift+S / 截图工具主窗口）完全交给系统自己管。
+  # 不写这条的后果（2026-11-27 实测，见 glzr-io/glazewm#215，上游至今 open）：
+  #   Win+Shift+S → 顶部工具栏出来了，但
+  #     1) 屏幕不变暗、没有十字光标（选区层 SnipOverlayRootWindow 被 DWM cloak=1）
+  #     2) 前台窗口仍是原来的终端（GetForegroundWindow 拿不到覆盖层）→ 点按钮全穿透到底下应用
+  #     3) 几秒后 SnippingTool 因失焦自行退出，用户层面就是「工具栏点不了，也没有提示」
+  #   该 bug 时好时坏：某次覆盖层恰好抢到 z 序/焦点就正常，所以别当成系统组件损坏去重装。
+  # 覆盖层是 XamlWindow / SnipOverlayRootWindow 两个 TOPMOST 全屏窗口；标题随系统语言变
+  # （中文「截图工具覆盖」/ 英文「Screen Snipping」），所以只按进程名匹配。
+  - commands: ['ignore']
     match:
-      - window_process: { equals: 'tupa-launcher' }
-        window_class: { equals: 'TupaLauncherWindow' }
+      - window_process: { equals: 'SnippingTool' }
+
+  # tupa-launcher 面板有两条腿，规则不一样：
+  #   - GPUI 面板（tupa-gui.exe）：自己管尺寸，直接 ignore（见下面 1）
+  #   - TUI 面板（WezTerm / Windows Terminal）：交给 GlazeWM 浮动 + 居中 + 固定尺寸
+  # 交给 GlazeWM 管的好处是与其它浮动窗口的布局规则一致；代价是命令顺序有讲究：
+  # size 会改变窗口尺寸，所以必须在 size 之后再 position --centered，否则居中是按
+  # “改尺寸前”的大小算的，会偏。
+  #
+  # 1) GPUI 面板（`tupa-gui.exe`）：**完全交给它自己管**，不进 tiling、不参与 workspace。
+  #    之前试过跟 TUI 一样用 set-floating + size + position，但被 WM 接管后有两个坑：
+  #      - 非浮动态会被 tiling 挤压（面板变成一条竖条）
+  #      - 切 workspace 时 WM 会 ShowWindow(SW_HIDE) 把它藏起来（热键换回才可见）
+  #    面板是 overlay 性质（Esc 隐藏、热键唤回），不该归 WM 管；尺寸由 GPUI 自己按
+  #    屏幕的 62%×55% 居中算（和 TUI 面板视觉一致）。
+  #    注：GPUI 的窗口类名是全框架共用的 `Zed::Window`，只能按进程名匹配。
+  - commands: ['ignore']
+    match:
+      - window_process: { equals: 'tupa-gui' }
 
   # 2) TUI 面板跑在 WezTerm 里：类名由启动参数 `--class tupa-launcher` 指定，全机唯一，
   #    所以**只按类名匹配**就够。WezTerm 的窗口标题会跟着前台进程变（实测跑 ping 时
@@ -190,6 +209,26 @@ window_rules:
       # 常用弹窗类程序忽略平铺
       - window_process: { equals: 'PowerToys' }
       - window_process: { equals: 'Lively' }
+
+  # Cloudy 播放器的内部辅助窗口（MyGoApp：无标题、131×36）完全不管。
+  # 桌面歌词窗口同属 Cloudy，但它是 MyGoWindow + 标题 'Cloudy'，本来就带
+  # WS_EX_TOOLWINDOW/NOACTIVATE，在 inspect_candidate 阶段就被排除了（见
+  # packages/wm/src/commands/window/window_eligibility.rs），用不着写规则。
+  # MyGoApp 不一样：无 owner、非 child、无 tool/noactivate 位，一旦 Cloudy 把它
+  # ShowWindow 出来就会被平铺塞进布局 —— 屏幕上看不见却占一块地方。
+  - commands: ['ignore']
+    match:
+      - window_process: { equals: 'Cloudy' }
+        window_class: { equals: 'MyGoApp' }
+
+  # 提权窗口（比如管理员终端，标题前缀「管理员」）不需要规则：2026-11-20 实测，
+  # 它无论有没有 ignore 规则都不出现在 `glazewm query windows` 里 —— WM 根本不把
+  # 它纳入布局，也就不会留洞。（本仓库的 glazewm 走计划任务 LeastPrivilege +
+  # manifest uiAccess，依然看不到高完整性窗口。）
+  # 如果哪天发现提权窗口被平铺 / 布局留洞，补一条：  #   - commands: ['ignore']
+  #     match:
+  #       - window_process: { equals: 'WindowsTerminal' }
+  #         window_title: { regex: '^管理员' }
 
   # QQ 完全不管:不参与平铺,也无需 GlazeWM 定位,交给 Windows 原生管理
   - commands: ['ignore']
@@ -278,6 +317,13 @@ window_rules:
     match:
       - window_process: { equals: 'VSCodium' }
 
+  # Argus 任务管理器/系统监控完全不管,交给 Windows 原生管理
+  # 安装了多个入口二进制(argus.exe / argus-admin.exe / argus-taskmgr-ui.exe 等),
+  # 用正则同时覆盖主程序与任务管理器替换模式。
+  - commands: ['ignore']
+    match:
+      - window_process: { regex: '^argus($|-)' }
+
 binding_modes:
   # 按 Alt+R 进入 resize 模式:方向键/HJKL 调大小,Esc 退出
   - name: 'resize'
@@ -363,6 +409,12 @@ keybindings:
   # ---- 启动程序 ----
   - commands: ['shell-exec wt']                 # Windows Terminal
     bindings: ['alt+enter']
+  # 管理员终端：用 wscript.exe（GUI 子系统，不建控制台窗口）做壳，真正的提权在
+  # elevate-wt.vbs 里用 ShellExecute "runas"。不要改回 powershell 一行：
+  # powershell.exe 是控制台子系统，conhost 会先把黑框画出来再吃 -WindowStyle Hidden，
+  # --hide-window 也救不了。
+  - commands: ['shell-exec wscript.exe //B "%USERPROFILE%\.glzr\glazewm\elevate-wt.vbs"']
+    bindings: ['alt+shift+enter']
 
   # ---- workspace 切换 ----
   # win+←/→ 接管原生 Aero Snap：原生 WM 已关，这两个组合本来无用，改成左右切

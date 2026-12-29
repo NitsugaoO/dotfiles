@@ -8,8 +8,9 @@ yasb 的布局与自定义 widget。配色由 `everforest-themes` 生成，**本
 | --- | --- |
 | `config.yaml` | 布局与 widget 定义（权威源，含各组件状态色阈值） |
 | `scripts/obs_status.py` | 查询 OBS 录制状态，供状态栏每秒轮询 |
-| `scripts/obs_action.py` | 点击动作：开始录制 / 暂停恢复 / 停止并打开录像目录 |
+| `scripts/obs_action.py` | 点击动作：开始录制 / 暂停恢复 / 停止录制 |
 | `patches/status_icons.py` | **注入 yasb 的 widget 子类**：让 CPU/GPU/内存/WiFi 的**图标**按状态变色 |
+| `patches/sta1n_usage.py` | **注入 yasb 的自研 widget**：STA1N API 订阅用量（外显 7 天额度 + 图标变色 + 二级弹窗） |
 | `patches/install_patches.py` | 把上面的模块注入 `lib/library.zip`（**升级 yasb 后要重放**） |
 
 > ⚠️ `styles.css` **不归本目录管**。它由 `everforest-themes`（`%USERPROFILE%\Themes`）的
@@ -99,7 +100,7 @@ yasbc log        # 应能看到 "wifi state -> ok" 这类状态变更记录
 | 组件 | 何时显示 | 左键 | 右键 |
 | --- | --- | --- | --- |
 | `obs_idle`（灰） | OBS 在运行、但没在录制 | **开始录制** | — |
-| `obs_rec`（红） | 录制中 | **暂停 / 恢复** | **停止录制** + 打开录像目录并选中最新文件 |
+| `obs_rec`（红） | 录制中 | **暂停 / 恢复** | **停止录制** |
 
 OBS 没运行（或 WebSocket 没启用）时两者都隐藏 —— 脚本连不上就输出空，配合 `hide_empty` 生效。
 
@@ -179,14 +180,44 @@ Select-String -Path "$env:APPDATA\obs-studio\logs\*.txt" -Pattern 'obs-websocket
 
 ### 也可以手动点
 
-组件虽然小，但行为是完整的：**左键 = 开始/暂停，右键 = 停止并跳转到录像**。
-录像目录**固定为 `D:/Videos/素材`**（脚本里的 `RECORD_ROOT`）：OBS 两个 profile 的
-`RecFilePath` 分别指向它的子目录（Cato → `素材/CATO`、Celeste → `素材/Celeste`），
-所以右键不再区分 profile，一律打开 `素材` 这一层。
-右键停止后会等 1.5s 让 OBS 写完 moov，然后**递归**子目录找最新的 mp4，用 `explorer /select`
-高亮选中。`RecFilePath` 只在 `RECORD_ROOT` 不存在时作为回退（路径里的双反斜杠会先归正）。
+组件虽然小，但行为是完整的：**左键 = 开始/暂停，右键 = 停止录制**。
+
+**右键不再打开录像目录**（2026-11-16 去掉）。原来会打开固定的 `D:/Videos/素材` 并递归
+选中最新的 mp4，但 Celeste 的录像已经迁到 `D:/Videos/Celeste/素材`，那个目录只剩历史
+CATO 录像 —— 打开的是个过时的位置。现在查看 / 归档 / 出时间线统一走 CeleClip
+（`~/Projects/CeleClip/tui`，`E` 键精确到文件）。
+
+顺带修掉一个老毛病：以前 `main()` 一进来就 `connect()`，OBS 没开时直接 `return 1`，
+右键点下去什么都不会发生（my_dot STATE 未完成第 4 条）。
 
 OBS 本体是**官方安装版**（winget `OBSProject.OBSStudio`，33.0.0），配置在
 `%APPDATA%\obs-studio`。**不要换回 Scoop 版** —— 那份带 `portable_mode.txt`，跑便携模式，
 配置落在 `scoop\apps\obs-studio\current\config\obs-studio`，而 `current` 是指向版本目录的
 符号链接（如 `33.0.1`），`scoop update` 后配置就不跟过去了。
+
+## STA1N 订阅用量组件
+
+注入补丁 `patches/sta1n_usage.py`（`type: yasb.sta1n_usage.Sta1nUsageWidget`），样式在
+`everforest-themes` 的 `src/yasb_styles.css` 末尾。
+
+| 交互 | 行为 |
+| --- | --- |
+| 外显 | 饼干图标（`\U000F0198` `md-cookie`）+ **每 7 天额度**已用百分比（无周期限制时回退为总额度）；图标按阈值（50 / 75 / 90）变色，数字保持米白 |
+| 左键 | 弹出二级菜单（套餐名、优先使用徽章、7 天/总额度进度条与倒计时、钱包余额/总用量/API 请求、打开钱包/手动刷新按钮） |
+| 中键 | 立即刷新 |
+| 右键 | 浏览器打开 `https://sta1n.ai/wallet` |
+
+### 凭据（不入库）
+
+从 `~\.config\yasb\scripts\sta1n_token.txt` 读取 System Access Token（一行纯文本）。
+在 sta1n.ai → 个人资料 → 安全 → Access Token → Regenerate 获取；**不要放进 `my_dot` 或公开镜像**。
+
+### 踩过的坑
+
+1. **`urllib.request.getproxies()` 在 GUI 进程下跳过注册表代理**：Windows 用户环境变量
+   若只设了 `NO_PROXY` 而没设 `HTTP_PROXY`/`HTTPS_PROXY`，`getproxies_environment()` 返回
+   `{'no': ...}`（非空），Python 会直接跳过 `getproxies_registry()`，导致直连超时。
+   `_detect_proxies()` 改用「注册表打底 + 环境变量覆盖 + 7890 端口兜底」。
+2. **Nerd Font 码位**：`U+F019A` 是 `md-cow`，真正的 `md-cookie` 是 `U+F0198`。
+3. **补丁生效需重启/重载**：改完 `sta1n_usage.py` 后要重跑 `install_patches.py` 并 `yasbc reload`
+   （必要时彻底重启 `yasb`）；改 `config.yaml` 后需跑 `sync-dotfiles.ps1` 部署。

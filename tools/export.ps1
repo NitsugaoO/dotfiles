@@ -95,6 +95,7 @@ $fromMydot = @(
     @{ S = 'dotfiles\yasb\scripts\obs_action.py';                    D = 'windows\yasb\scripts\obs_action.py' }
     @{ S = 'dotfiles\yasb\patches\install_patches.py';               D = 'windows\yasb\patches\install_patches.py' }
     @{ S = 'dotfiles\yasb\patches\status_icons.py';                  D = 'windows\yasb\patches\status_icons.py' }
+    @{ S = 'dotfiles\yasb\patches\sta1n_usage.py';                   D = 'windows\yasb\patches\sta1n_usage.py' }
 
     @{ S = 'dotfiles\wsl\bin\ida';                                   D = 'wsl\bin\ida' }
     @{ S = 'dotfiles\wsl\bin\here';                                  D = 'wsl\bin\here' }

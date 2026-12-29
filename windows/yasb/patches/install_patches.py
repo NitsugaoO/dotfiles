@@ -42,6 +42,7 @@ BACKUP_SUFFIX = ".orig-backup"
 # patches 目录里的文件名 -> library.zip 内的路径
 TARGETS = {
     "status_icons.py": "core/widgets/yasb/status_icons.py",
+    "sta1n_usage.py": "core/widgets/yasb/sta1n_usage.py",
 }
 
 
@@ -184,7 +185,7 @@ def main() -> int:
     print(f"[OK] {messages[result]}")
     for name in modules:
         print(f"   -> {name}")
-    print("   接着在 config.yaml 里把 type 换成 yasb.status_icons.*IconWidget，yasb 会自动重载。")
+    print("   接着在 config.yaml 里配置对应 type（如 yasb.status_icons.*IconWidget / yasb.sta1n_usage.Sta1nUsageWidget），并执行 yasbc reload。")
     return 0
 
 

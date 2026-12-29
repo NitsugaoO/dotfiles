@@ -45,6 +45,7 @@ bars:
       right:
       - obs_idle
       - obs_rec
+      - sta1n_usage
       - wifi
       - volume
       - cpu
@@ -216,7 +217,7 @@ widgets:
         on_right: toggle_label
   # --- OBS 录制状态（自定义组件，两个互斥显示）---
   # obs_idle：OBS 在跑但没录制时显示（灰色 IDLE）；左键 = 开始录制
-  # obs_rec ：录制中显示 REC/PAUSE 计时（红底）；左键 = 暂停/恢复，右键 = 停止并打开录像目录
+  # obs_rec ：录制中显示 REC/PAUSE 计时（红底）；左键 = 暂停/恢复，右键 = 停止录制（不再打开目录，交给 CeleClip）
   # 二者都靠 obs_status.py 每秒查询 OBS WebSocket；**连不上 OBS 时自动隐藏**。
   obs_idle:
     type: yasb.custom.CustomWidget
@@ -256,3 +257,30 @@ widgets:
         on_left: "exec C:/Users/<YourName>/scoop/apps/python/current/pythonw.exe C:/Users/<YourName>/.config/yasb/scripts/obs_action.py left"
         on_middle: "do_nothing"
         on_right: "exec C:/Users/<YourName>/scoop/apps/python/current/pythonw.exe C:/Users/<YourName>/.config/yasb/scripts/obs_action.py right"
+  # --- STA1N 订阅用量（注入补丁 yasb.sta1n_usage.Sta1nUsageWidget）---
+  # 外显：饼干图标（\U000F0198 md-cookie）+ 每 7 天额度已用百分比（图标按该用量阈值变色，数字保持米白）
+  # 左键 = 弹出订阅详情二级菜单；中键 = 立即刷新；右键 = 打开钱包网页
+  # Token 文件：~/.config/yasb/scripts/sta1n_token.txt（不入库）
+  sta1n_usage:
+    type: yasb.sta1n_usage.Sta1nUsageWidget
+    options:
+      label: "<span class='icon'>\U000F0198</span> {percent}%"
+      label_alt: "<span class='icon'>\U000F0198</span> {plan} {percent}% | 总 {total_percent}%"
+      update_interval: 300000
+      thresholds:
+        medium: 50
+        high: 75
+        critical: 90
+      menu:
+        blur: true
+        round_corners: true
+        round_corners_type: normal
+        border_color: System
+        alignment: right
+        direction: down
+        offset_top: 6
+        offset_left: 0
+      callbacks:
+        on_left: toggle_menu
+        on_middle: refresh
+        on_right: open_wallet

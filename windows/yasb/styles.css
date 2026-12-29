@@ -760,6 +760,7 @@
 .taskbar-widget,
 .wifi-widget,
 .volume-widget,
+.sta1n-usage-widget,
 .cpu-widget,
 .gpu-widget,
 .memory-widget,
@@ -874,4 +875,161 @@
 }
 .obs-idle:hover {
     background-color: var(--yasb-white-alpha-10);
+}
+
+/* ===== STA1N 订阅用量组件（注入补丁 sta1n_usage.py）===== */
+.sta1n-usage-widget:hover {
+    background-color: var(--yasb-white-alpha-08);
+}
+.sta1n-usage-widget .icon {
+    font-family: var(--icons-font);
+    padding-right: 4px;
+}
+.sta1n-usage-widget .icon.status-low {
+    color: var(--yasb-status-ok);
+}
+.sta1n-usage-widget .icon.status-medium {
+    color: var(--yasb-status-warn);
+}
+.sta1n-usage-widget .icon.status-high {
+    color: var(--yasb-status-high);
+}
+.sta1n-usage-widget .icon.status-critical {
+    color: var(--yasb-status-crit);
+}
+.sta1n-usage-widget .icon.status-idle {
+    color: var(--yasb-status-idle);
+}
+
+/* STA1N 二级弹出菜单 */
+.sta1n-usage-menu {
+    background-color: var(--yasb-popup-bg);
+    min-width: 340px;
+    max-width: 380px;
+}
+.sta1n-usage-menu .header .text {
+    font-size: 15px;
+    font-weight: 700;
+    color: #d3c6aa;
+}
+.sta1n-usage-menu .header .icon-btn {
+    font-family: var(--icons-font);
+    font-size: 14px;
+    color: #9da9a0;
+    background-color: transparent;
+    border: none;
+    border-radius: 4px;
+    min-width: 26px;
+    min-height: 26px;
+    padding: 0;
+}
+.sta1n-usage-menu .header .icon-btn:hover {
+    background-color: var(--yasb-white-alpha-10);
+    color: #d3c6aa;
+}
+.sta1n-usage-menu .header .icon-btn:disabled {
+    color: var(--yasb-status-idle);
+}
+.sta1n-usage-menu .error-banner {
+    background-color: rgba(230, 126, 128, 0.14);
+    border: 1px solid rgba(230, 126, 128, 0.35);
+    border-radius: 6px;
+    color: #e67e80;
+    font-size: 12px;
+    padding: 6px 10px;
+}
+.sta1n-usage-menu .plan-card {
+    background-color: var(--yasb-white-alpha-04);
+    border: 1px solid #414b50;
+    border-radius: 8px;
+}
+.sta1n-usage-menu .plan-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #d3c6aa;
+}
+.sta1n-usage-menu .plan-status {
+    font-size: 12px;
+    font-weight: 600;
+    color: #a7c080;
+}
+.sta1n-usage-menu .badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: #9da9a0;
+    background-color: var(--yasb-white-alpha-08);
+    border: 1px solid #414b50;
+    border-radius: 999px;
+    padding: 2px 8px;
+}
+.sta1n-usage-menu .quota-label {
+    font-size: 12px;
+    color: #9da9a0;
+}
+.sta1n-usage-menu .quota-amount {
+    font-size: 12px;
+    color: #d3c6aa;
+}
+.sta1n-usage-menu .quota-percent {
+    font-size: 12px;
+    font-weight: 700;
+    color: #a7c080;
+}
+.sta1n-usage-menu .quota-percent.status-low {
+    color: #83c092;
+}
+.sta1n-usage-menu .quota-percent.status-medium {
+    color: #dbbc7f;
+}
+.sta1n-usage-menu .quota-percent.status-high {
+    color: #e69875;
+}
+.sta1n-usage-menu .quota-percent.status-critical {
+    color: #e67e80;
+}
+.sta1n-usage-menu .progress {
+    background-color: var(--yasb-white-alpha-08);
+    border-radius: 3px;
+}
+.sta1n-usage-menu .progress.low .fill {
+    background-color: #83c092;
+    border-radius: 3px;
+}
+.sta1n-usage-menu .progress.medium .fill {
+    background-color: #dbbc7f;
+    border-radius: 3px;
+}
+.sta1n-usage-menu .progress.high .fill {
+    background-color: #e69875;
+    border-radius: 3px;
+}
+.sta1n-usage-menu .progress.critical .fill {
+    background-color: #e67e80;
+    border-radius: 3px;
+}
+.sta1n-usage-menu .meta-label {
+    font-size: 11px;
+    color: #859289;
+}
+.sta1n-usage-menu .meta-value {
+    font-size: 11px;
+    color: #9da9a0;
+}
+.sta1n-usage-menu .stat-box {
+    background-color: var(--yasb-white-alpha-04);
+    border: 1px solid #414b50;
+    border-radius: 6px;
+}
+.sta1n-usage-menu .stat-label {
+    font-size: 11px;
+    color: #859289;
+}
+.sta1n-usage-menu .stat-value {
+    font-size: 13px;
+    font-weight: 700;
+    color: #d3c6aa;
+}
+.sta1n-usage-menu .footer {
+    font-size: 11px;
+    color: #7a8478;
 }

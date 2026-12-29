@@ -26,13 +26,18 @@
 │   ├── README.md
 │   ├── Run-Pi-Here.reg              ← 注册表导入文件（UTF-16LE）
 │   ├── run-pi-here.ico
-│   └── new-file-items/              ← 「新建」子菜单：加 md/c/cpp/py，去 BMP/Excel/PPT
+│   ├── new-file-items/              ← 「新建」子菜单：加 md/c/cpp/py，去 BMP/Excel/PPT
+│   │   ├── README.md
+│   │   ├── add-new-file-items.ps1       ← 一键应用（加 4 项 + 去 BMP）
+│   │   ├── remove-new-file-items.ps1    ← 一键撤销
+│   │   ├── remove-office-new-items.ps1  ← 去 Excel/PPT（需管理员）
+│   │   ├── dump-new-menu.ps1            ← 诊断：不开界面直接读菜单内容
+│   │   └── backup-office-shellnew/      ← 删除前的 ShellNew 原键（.reg 可恢复）
+│   └── filmcraft-project/           ← 「新建」子菜单：加 FilmCraft Project（.fcproj）
 │       ├── README.md
-│       ├── add-new-file-items.ps1       ← 一键应用（加 4 项 + 去 BMP）
-│       ├── remove-new-file-items.ps1    ← 一键撤销
-│       ├── remove-office-new-items.ps1  ← 去 Excel/PPT（需管理员）
-│       ├── dump-new-menu.ps1            ← 诊断：不开界面直接读菜单内容
-│       └── backup-office-shellnew/      ← 删除前的 ShellNew 原键（.reg 可恢复）
+│       ├── add-filmcraft-project.ps1    ← 一键应用（ProgID + 关联 + 内嵌模板）
+│       ├── remove-filmcraft-project.ps1 ← 一键撤销
+│       └── empty.fcproj                 ← 735 字节空项目模板（无 BOM）
 └── tweaks/
     ├── py-rightclick-run/           ← .py 右键「用 Python 运行」
     │   └── README.md
@@ -62,6 +67,7 @@
 |---|---|---|---|
 | 资源管理器右键「Run Pi Here」 | ✅ 生效中 | HKCU 注册表（`.reg` 导入）+ Windows Terminal | [`context-menu/README.md`](context-menu/README.md) |
 | 右键「新建」加 md/c/cpp/py、去 BMP/Excel/PPT | ✅ 生效中 | 扩展名层 `ShellNew`（需有 ProgID 关联）+ MrtCache 清名；Excel/PPT 删 HKLM `ShellNew` | [`context-menu/new-file-items/`](context-menu/new-file-items/README.md) |
+| 右键「新建」加 FilmCraft Project（.fcproj） | ✅ 生效中 | HKCU ProgID + `.fcproj\ShellNew\Data` 内嵌 735 字节空项目模板 | [`context-menu/filmcraft-project/`](context-menu/filmcraft-project/README.md) |
 | .py 右键「用 Python 运行」 | ✅ 生效中 | HKCU 注册表 + scoop python | [`tweaks/py-rightclick-run/`](tweaks/py-rightclick-run/README.md) |
 | 开始菜单「所有应用」加入 Pi | ✅ 生效中 | 用户开始菜单 `Programs` 下的 `.lnk`（脚本生成） | [`tweaks/start-menu-pi/`](tweaks/start-menu-pi/README.md) |
 | 双击桌面切换图标显示/隐藏 | ✅ 生效中 | Windhawk mod（非 AHK） | [`tweaks/desktop-icons-toggle/`](tweaks/desktop-icons-toggle/README.md) |
