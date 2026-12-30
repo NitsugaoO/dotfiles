@@ -10,7 +10,7 @@ ClashParty/
 ## 安装
 
 ```bash
-cd %USERPROFILE%\Themes
+cd %USERPROFILE%\Projects\everforest-themes
 python generator/gen_clash_party.py
 ```
 

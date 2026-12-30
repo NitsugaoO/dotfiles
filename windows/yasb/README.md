@@ -13,7 +13,7 @@ yasb 的布局与自定义 widget。配色由 `everforest-themes` 生成，**本
 | `patches/sta1n_usage.py` | **注入 yasb 的自研 widget**：STA1N API 订阅用量（外显 7 天额度 + 图标变色 + 二级弹窗） |
 | `patches/install_patches.py` | 把上面的模块注入 `lib/library.zip`（**升级 yasb 后要重放**） |
 
-> ⚠️ `styles.css` **不归本目录管**。它由 `everforest-themes`（`%USERPROFILE%\Themes`）的
+> ⚠️ `styles.css` **不归本目录管**。它由 `everforest-themes`（`%USERPROFILE%\Projects\everforest-themes`）的
 > `tokens/generate.py` 从 `tokens/templates/yasb_styles.css` 渲染后**直接写入**
 > `~\.config\yasb\styles.css`。要改配色请去那个仓库改 `tokens.yaml`。
 
@@ -188,7 +188,7 @@ CATO 录像 —— 打开的是个过时的位置。现在查看 / 归档 / 出�
 （`~/Projects/CeleClip/tui`，`E` 键精确到文件）。
 
 顺带修掉一个老毛病：以前 `main()` 一进来就 `connect()`，OBS 没开时直接 `return 1`，
-右键点下去什么都不会发生（my_dot STATE 未完成第 4 条）。
+右键点下去什么都不会发生（dotfiles-backup STATE 未完成第 4 条）。
 
 OBS 本体是**官方安装版**（winget `OBSProject.OBSStudio`，33.0.0），配置在
 `%APPDATA%\obs-studio`。**不要换回 Scoop 版** —— 那份带 `portable_mode.txt`，跑便携模式，
@@ -210,7 +210,7 @@ OBS 本体是**官方安装版**（winget `OBSProject.OBSStudio`，33.0.0），�
 ### 凭据（不入库）
 
 从 `~\.config\yasb\scripts\sta1n_token.txt` 读取 System Access Token（一行纯文本）。
-在 sta1n.ai → 个人资料 → 安全 → Access Token → Regenerate 获取；**不要放进 `my_dot` 或公开镜像**。
+在 sta1n.ai → 个人资料 → 安全 → Access Token → Regenerate 获取；**不要放进 `dotfiles-backup` 或公开镜像**。
 
 ### 踩过的坑
 

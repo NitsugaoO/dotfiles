@@ -114,6 +114,6 @@
 
 | 内容 | 位置 |
 |---|---|
-| Everforest 主题管理体系 | `~/Themes/`（git 仓库 `everforest-themes`） |
-| GlazeWM / yasb 配置的权威副本 | `~/Projects/my_dot/dotfiles/glazewm/`、`~/Projects/my_dot/dotfiles/yasb/`（由该仓库 `sync-dotfiles.ps1` 部署） |
+| Everforest 主题管理体系 | `~/Projects/everforest-themes/`（git 仓库 `everforest-themes`） |
+| GlazeWM / yasb 配置的权威副本 | `~/Projects/dotfiles-backup/dotfiles/glazewm/`、`~/Projects/dotfiles-backup/dotfiles/yasb/`（由该仓库 `sync-dotfiles.ps1` 部署） |
 | pi 插件归档 | `~/.pi/my-plugins/`（git 仓库 `my-plugins`） |

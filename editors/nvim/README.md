@@ -16,7 +16,7 @@ nvim/
 `themes/everforest/tokens.yaml`。改完色表后重新生成：
 
 ```bash
-cd %USERPROFILE%\Themes
+cd %USERPROFILE%\Projects\everforest-themes
 python generator/gen_nvim.py
 ```
 
@@ -27,13 +27,13 @@ python generator/gen_nvim.py
 Neovim 已用 scoop 安装。配置目录是指向本目录的 junction：
 
 ```
-%LOCALAPPDATA%\nvim  ->  %USERPROFILE%\Themes\nvim
+%LOCALAPPDATA%\nvim  ->  %USERPROFILE%\Projects\everforest-themes\nvim
 ```
 
 重新建立（若链接丢了）：
 
 ```powershell
-New-Item -ItemType Junction -Path "$env:LOCALAPPDATA\nvim" -Target "%USERPROFILE%\Themes\nvim"
+New-Item -ItemType Junction -Path "$env:LOCALAPPDATA\nvim" -Target "%USERPROFILE%\Projects\everforest-themes\nvim"
 ```
 
 ### WSL（Ubuntu-24.04）
@@ -42,7 +42,7 @@ Neovim 装在 `~/.local/opt/nvim-linux-x86_64`，可执行文件软链到 `~/.lo
 配置目录软链到 Windows 侧同一份文件（WSL 通过 `/mnt/c` 访问）：
 
 ```bash
-ln -sfn /mnt/c/Users/<YourName>/Themes/nvim ~/.config/nvim
+ln -sfn /mnt/c/Users/<YourName>/Projects/everforest-themes/nvim ~/.config/nvim
 ```
 
 ### dojo 服务器
@@ -50,7 +50,7 @@ ln -sfn /mnt/c/Users/<YourName>/Themes/nvim ~/.config/nvim
 服务器不能直接读本地目录，用 scp 覆盖（服务器原 `init.vim` 已并入本目录）：
 
 ```bash
-cd /c/Users/Agustin/Themes
+cd /c/Users/<YourName>/Projects/everforest-themes
 ssh dojo 'cp ~/.config/nvim/init.vim ~/.config/nvim/init.vim.bak && mkdir -p ~/.config/nvim/colors'
 scp nvim/init.vim dojo:~/.config/nvim/init.vim
 scp nvim/colors/everforest.lua dojo:~/.config/nvim/colors/everforest.lua

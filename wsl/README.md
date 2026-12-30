@@ -6,9 +6,9 @@
 | --- | --- |
 | [`bin/here`](./bin/here) | 在 **Windows 资源管理器**里打开 WSL 的当前目录 |
 
-> pwn 相关的东西（`ida`、gdb/pwndbg 分屏、`tmux.conf`）已迁到 **my_pwn**：
-> 源在 `my_pwn/tools/ida`、`my_pwn/gdb/`、`my_pwn/env/tmux.conf`，
-> 部署用 `my_pwn/tools/deploy-wsl.sh`，说明见 `my_pwn/env/wsl-pwn.md`。
+> pwn 相关的东西（`ida`、gdb/pwndbg 分屏、`tmux.conf`）已迁到 **pwn-env**：
+> 源在 `pwn-env/tools/ida`、`pwn-env/gdb/`、`pwn-env/env/tmux.conf`，
+> 部署用 `pwn-env/tools/deploy-wsl.sh`，说明见 `pwn-env/env/wsl-pwn.md`。
 
 ## 部署
 

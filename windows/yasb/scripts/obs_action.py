@@ -17,7 +17,7 @@ OBS 未运行（连不上 WebSocket）时静默返回，不弹任何错误。
   它有一键精确到文件的「打开文件夹」。
 
 去掉这段还顺带修掉一个老问题：以前 `main()` 一进来就 `connect()`，OBS 没开时
-直接 `return 1`，右键点下去什么都不会发生（见 my_dot STATE 未完成第 4 条）。
+直接 `return 1`，右键点下去什么都不会发生（见 dotfiles-backup STATE 未完成第 4 条）。
 """
 
 from __future__ import annotations

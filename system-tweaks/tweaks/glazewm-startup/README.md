@@ -279,12 +279,12 @@ Remove-Item "%USERPROFILE%\.glzr\launch-glazewm.vbs"
 
 | 内容 | 位置 |
 |---|---|
-| GlazeWM 配置（**权威源**） | `~/Projects/my_dot/dotfiles/glazewm/config.yaml` |
-| GlazeWM 配置（实际生效） | `~/.glzr/glazewm/config.yaml`（用 `my_dot\sync-dotfiles.ps1` 部署） |
-| yasb 配置（**权威源**） | `~/Projects/my_dot/dotfiles/yasb/` → `~/.config/yasb/` |
-| 启动包装脚本 | `~/Projects/my_dot/dotfiles/glazewm/launch-glazewm.vbs` → `~/.glzr/launch-glazewm.vbs` |
+| GlazeWM 配置（**权威源**） | `~/Projects/dotfiles-backup/dotfiles/glazewm/config.yaml` |
+| GlazeWM 配置（实际生效） | `~/.glzr/glazewm/config.yaml`（用 `dotfiles-backup\sync-dotfiles.ps1` 部署） |
+| yasb 配置（**权威源**） | `~/Projects/dotfiles-backup/dotfiles/yasb/` → `~/.config/yasb/` |
+| 启动包装脚本 | `~/Projects/dotfiles-backup/dotfiles/glazewm/launch-glazewm.vbs` → `~/.glzr/launch-glazewm.vbs` |
 
 > 📌 **2026-09-13 迁移**：本目录原先存放的 `config.yaml.snapshot` 已删除 —— 它是一份
 > **手动快照**，没有任何机制保证与生效配置同步（果然很快就过期了）。GlazeWM / yasb 的
-> 配置本体现已统一由 `my_dot` 仓库的 `dotfiles/` 管理（见上表），本目录只保留
+> 配置本体现已统一由 `dotfiles-backup` 仓库的 `dotfiles/` 管理（见上表），本目录只保留
 > **启动方式**的处理记录。

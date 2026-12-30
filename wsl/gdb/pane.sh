@@ -6,7 +6,7 @@
 #   watch_pid   可选;填了就在该进程消失后自动退出(让终端 pane 自己关掉)
 #   timeout     可选;秒数,0 或省略 = 不超时
 #
-# 权威源: my_dot/dotfiles/wsl/gdb/pane.sh (由 sync-dotfiles.ps1 部署)
+# 权威源: pwn-env/gdb/pane.sh (由 tools/deploy-wsl.sh 部署)
 sec="${1:?usage: pane.sh <section> [watch_pid] [timeout]}"
 watch="${2:-0}"
 tmo="${3:-0}"

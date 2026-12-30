@@ -1,6 +1,6 @@
 # ===== ~/.gdbinit =====
-# 权威源: my_dot/dotfiles/wsl/gdb/gdbinit
-# 改这里之前请改仓库里那份,然后跑 sync-dotfiles.ps1。
+# 权威源: pwn-env/gdb/gdbinit
+# 改这里之前请改仓库里那份,然后跑 pwn-env/tools/deploy-wsl.sh。
 
 # pwndbg(用 ~ 展开,换安装位置只需改这一行)
 source ~/ctf/pwndbg/gdbinit.py

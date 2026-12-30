@@ -20,7 +20,7 @@ code --install-extension everforest-hard-1.0.0.vsix
 改色板后：
 
 ```bash
-cd %USERPROFILE%\Themes\tokens
+cd %USERPROFILE%\Projects\everforest-themes\tokens
 python gen_vscode.py
 ```
 

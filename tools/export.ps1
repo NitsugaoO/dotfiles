@@ -5,8 +5,9 @@
 
 .DESCRIPTION
     上游（作者私有，未公开）：
-        $env:USERPROFILE\Themes               → everforest-themes：色板 + 生成器 + 主题产物
-        $env:USERPROFILE\Projects\my_dot      → dotfiles（glazewm / yasb / wsl）+ system-tweaks
+        $env:USERPROFILE\Projects\everforest-themes → 色板 + 生成器 + 主题产物
+        $env:USERPROFILE\Projects\dotfiles-backup   → dotfiles（glazewm / yasb / wsl）+ system-tweaks
+        $env:USERPROFILE\Projects\pwn-env           → WSL pwn 配置（ida / gdb / tmux）
 
     本仓库 = 成品快照，不含 generator/src/wallpapers，也不含本机私有信息。
     导出完会自动调用 tools\sanitize.py 做路径/账号清洗。
@@ -23,10 +24,11 @@ param()
 $ErrorActionPreference = 'Stop'
 
 $root    = Split-Path -Parent $PSScriptRoot
-$themes  = Join-Path $env:USERPROFILE 'Themes'
-$mydot   = Join-Path $env:USERPROFILE 'Projects\my_dot'
+$themes  = Join-Path $env:USERPROFILE 'Projects\everforest-themes'
+$mydot   = Join-Path $env:USERPROFILE 'Projects\dotfiles-backup'
+$pwnenv  = Join-Path $env:USERPROFILE 'Projects\pwn-env'
 
-foreach ($p in @($themes, $mydot)) {
+foreach ($p in @($themes, $mydot, $pwnenv)) {
     if (-not (Test-Path $p)) { throw "找不到上游仓库: $p" }
 }
 
@@ -97,13 +99,16 @@ $fromMydot = @(
     @{ S = 'dotfiles\yasb\patches\status_icons.py';                  D = 'windows\yasb\patches\status_icons.py' }
     @{ S = 'dotfiles\yasb\patches\sta1n_usage.py';                   D = 'windows\yasb\patches\sta1n_usage.py' }
 
-    @{ S = 'dotfiles\wsl\bin\ida';                                   D = 'wsl\bin\ida' }
     @{ S = 'dotfiles\wsl\bin\here';                                  D = 'wsl\bin\here' }
-    @{ S = 'dotfiles\wsl\gdb\gdbinit';                               D = 'wsl\gdb\gdbinit' }
-    @{ S = 'dotfiles\wsl\gdb\pane.sh';                               D = 'wsl\gdb\pane.sh' }
-    @{ S = 'dotfiles\wsl\gdb\pwndbg-ctx-split.gdb';                  D = 'wsl\gdb\pwndbg-ctx-split.gdb' }
-    @{ S = 'dotfiles\wsl\tmux\tmux.conf';                            D = 'wsl\tmux\tmux.conf' }
     @{ S = 'dotfiles\wsl\README.md';                                 D = 'wsl\README.md' }
+)
+
+$fromPwnenv = @(
+    @{ S = 'tools\ida';                                              D = 'wsl\bin\ida' }
+    @{ S = 'gdb\gdbinit';                                            D = 'wsl\gdb\gdbinit' }
+    @{ S = 'gdb\pane.sh';                                            D = 'wsl\gdb\pane.sh' }
+    @{ S = 'gdb\pwndbg-ctx-split.gdb';                               D = 'wsl\gdb\pwndbg-ctx-split.gdb' }
+    @{ S = 'env\tmux.conf';                                          D = 'wsl\tmux\tmux.conf' }
 )
 
 # 需要整目录同步的（system-tweaks 全量 + VSCode 扩展）
@@ -136,6 +141,7 @@ function Copy-One([string]$srcRoot, $item) {
 
 foreach ($item in $fromThemes) { Copy-One $themes $item }
 foreach ($item in $fromMydot)  { Copy-One $mydot  $item }
+foreach ($item in $fromPwnenv) { Copy-One $pwnenv $item }
 
 foreach ($tree in $trees) {
     $src = Join-Path $tree.Root $tree.S

@@ -18,12 +18,21 @@ REPO = r"%USERPROFILE%\Projects\dotfiles"
 # ---------------------------------------------------------------- 通用替换表
 # 纯字面替换，**先长后短**（短规则会吃掉长规则的前缀）
 COMMON: list[tuple[str, str]] = [
-    # --- 上游 Themes 仓库（产线，不在本仓库）---
+    # --- 上游 everforest-themes 仓库（产线，不在本仓库）---
+    (r"C:\Users\Agustin\Projects\everforest-themes\tokens\tokens.yaml", "palette/tokens.yaml"),
+    (r"C:\Users\Agustin\Projects\everforest-themes\themes\everforest\tokens.yaml", "palette/tokens.yaml"),
+    (r"C:\Users\Agustin\Projects\everforest-themes", r"%USERPROFILE%\Projects\everforest-themes"),
+    ("/mnt/c/Users/Agustin/Projects/everforest-themes", "/mnt/c/Users/<YourName>/Projects/everforest-themes"),
+    ("/c/Users/Agustin/Projects/everforest-themes", "/c/Users/<YourName>/Projects/everforest-themes"),
     (r"C:\Users\Agustin\Themes\tokens\tokens.yaml", "palette/tokens.yaml"),
-    (r"C:\Users\Agustin\Themes", r"%USERPROFILE%\Themes"),
-    ("/mnt/c/Users/Agustin/Themes", "/mnt/c/Users/<YourName>/Themes"),
-    # --- my_dot / system-tweaks 的旧位置 → 本仓库 ---
+    (r"C:\Users\Agustin\Themes", r"%USERPROFILE%\Projects\everforest-themes"),
+    ("/mnt/c/Users/Agustin/Themes", "/mnt/c/Users/<YourName>/Projects/everforest-themes"),
+    ("/c/Users/Agustin/Themes", "/c/Users/<YourName>/Projects/everforest-themes"),
+    # --- dotfiles-backup / system-tweaks / pwn-env → 本仓库 ---
     (r"C:\Users\Agustin\Projects\system-tweaks", REPO + r"\system-tweaks"),
+    (r"C:\Users\Agustin\Projects\dotfiles-backup\dotfiles", REPO),
+    (r"C:\Users\Agustin\Projects\dotfiles-backup", REPO),
+    (r"C:\Users\Agustin\Projects\pwn-env", REPO),
     (r"C:\Users\Agustin\Projects\my_dot\dotfiles", REPO),
     (r"C:\Users\Agustin\Projects\my_dot", REPO),
     # --- 具体路径 ---
@@ -43,7 +52,7 @@ COMMON: list[tuple[str, str]] = [
 ]
 
 WATERMARK = (
-    r"# AUTO-GENERATED from C:\Users\Agustin\Themes\tokens\tokens.yaml "
+    r"# AUTO-GENERATED from C:\Users\Agustin\Projects\everforest-themes\tokens\tokens.yaml "
     "— 不要手改，改 tokens 后跑 generate.py",
     "# AUTO-GENERATED from palette/tokens.yaml（上游 everforest-themes 仓库）"
     " — 不要手改，改 tokens 后重跑生成器",

@@ -5,8 +5,8 @@
 # 所以 WSL 内的样本不必复制；用 cmd.exe start 启动可让 IDA 脱离 WSL 进程树
 # （终端立刻返回，关掉终端甚至 wsl --shutdown 都不影响已打开的 IDA）。
 #
-# 权威源：my_dot/dotfiles/wsl/bin/ida
-# 改这份文件后跑 my_dot\sync-dotfiles.ps1 重新部署到 ~/.local/bin/ida。
+# 权威源：pwn-env/tools/ida
+# 改这份文件后跑 pwn-env/tools/deploy-wsl.sh 重新部署到 ~/.local/bin/ida。
 set -euo pipefail
 
 die() { printf 'ida: %s\n' "$*" >&2; exit 1; }

@@ -6,8 +6,8 @@
 #   here <file>       # 打开所在目录并选中该文件
 #   here -n [path]    # 强制开新窗口
 #
-# 权威源：my_dot/dotfiles/wsl/bin/here
-# 改完跑 my_dot\sync-dotfiles.ps1 部署到 ~/.local/bin/here。
+# 权威源：dotfiles-backup/dotfiles/wsl/bin/here
+# 改完跑 dotfiles-backup\sync-dotfiles.ps1 部署到 ~/.local/bin/here。
 set -euo pipefail
 
 die() { printf 'here: %s\n' "$*" >&2; exit 1; }
