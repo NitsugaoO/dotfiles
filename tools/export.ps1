@@ -36,7 +36,7 @@ foreach ($p in @($themes, $mydot, $pwnenv)) {
 $fromThemes = @(
     @{ S = 'themes\everforest\tokens.yaml';                          D = 'palette\tokens.yaml' }
 
-    @{ S = 'themes\everforest\Yasb\styles.css';                      D = 'windows\yasb\styles.css' }
+    @{ S = 'themes\everforest\Yasb\everforest.qml';                  D = 'windows\yasb\themes\everforest.qml' }
 
     @{ S = 'themes\everforest\StartMenu\everforest-theme.yaml';      D = 'windows\windhawk\start-menu\everforest-theme.yaml' }
     @{ S = 'themes\everforest\StartMenu\README.md';                  D = 'windows\windhawk\start-menu\README.md' }
@@ -92,12 +92,11 @@ $fromMydot = @(
     @{ S = 'dotfiles\glazewm\README.md';                             D = 'windows\glazewm\README.md' }
 
     @{ S = 'dotfiles\yasb\config.yaml';                              D = 'windows\yasb\config.yaml' }
+    @{ S = 'dotfiles\yasb\.env.example';                             D = 'windows\yasb\.env.example' }
     @{ S = 'dotfiles\yasb\README.md';                                D = 'windows\yasb\README.md' }
-    @{ S = 'dotfiles\yasb\scripts\obs_status.py';                    D = 'windows\yasb\scripts\obs_status.py' }
-    @{ S = 'dotfiles\yasb\scripts\obs_action.py';                    D = 'windows\yasb\scripts\obs_action.py' }
-    @{ S = 'dotfiles\yasb\patches\install_patches.py';               D = 'windows\yasb\patches\install_patches.py' }
-    @{ S = 'dotfiles\yasb\patches\status_icons.py';                  D = 'windows\yasb\patches\status_icons.py' }
-    @{ S = 'dotfiles\yasb\patches\sta1n_usage.py';                   D = 'windows\yasb\patches\sta1n_usage.py' }
+    @{ S = 'dotfiles\yasb\scripts\sta1n_fetch.py';                   D = 'windows\yasb\scripts\sta1n_fetch.py' }
+    @{ S = 'dotfiles\yasb\temp-helper\temp_helper.py';               D = 'windows\yasb\temp-helper\temp_helper.py' }
+    @{ S = 'dotfiles\yasb\temp-helper\install_task.ps1';             D = 'windows\yasb\temp-helper\install_task.ps1' }
 
     @{ S = 'dotfiles\wsl\bin\here';                                  D = 'wsl\bin\here' }
     @{ S = 'dotfiles\wsl\README.md';                                 D = 'wsl\README.md' }
@@ -114,6 +113,8 @@ $fromPwnenv = @(
 # 需要整目录同步的（system-tweaks 全量 + VSCode 扩展）
 $trees = @(
     @{ Root = $themes; S = 'extensions\everforest-hard'; D = 'extensions\everforest-hard' }
+    @{ Root = $mydot;  S = 'dotfiles\yasb\layouts';      D = 'windows\yasb\layouts' }
+    @{ Root = $mydot;  S = 'dotfiles\yasb\widgets';      D = 'windows\yasb\widgets' }
     @{ Root = $mydot;  S = 'system-tweaks';               D = 'system-tweaks' }
 )
 
